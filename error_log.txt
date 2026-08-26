@@ -1,0 +1,6 @@
+ERROR - Database connection failed: timeout after 5000ms
+ERROR - Payment service unavailable
+ERROR - Payment service request timed out
+ERROR - Failed to load user profile: Record not found
+ERROR - Storage write error: Permission denied
+ERROR - Third-party webhook delivery failed: HTTP 500

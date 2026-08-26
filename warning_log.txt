@@ -1,0 +1,6 @@
+WARNING - High memory usage detected: 78%
+WARNING - CPU usage spike: 88%
+WARNING - Disk space low on /var/log: 12% remaining
+WARNING - API rate limit reaching threshold: 85% quota used
+WARNING - Deprecated API call received from Client v1.2
+WARNING - Memory usage high: 82%

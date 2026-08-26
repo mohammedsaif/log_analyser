@@ -1,0 +1,31 @@
+INFO - Application started
+INFO - Configuration loaded
+INFO - Initializing database connection pool
+INFO - Database connected
+INFO - Cache initialized
+INFO - User login successful - UserID: 101
+WARNING - High memory usage detected: 78%
+INFO - Task scheduled: cleanup_temp_files
+ERROR - Database connection failed: timeout after 5000ms
+INFO - Retry attempt 1/3
+INFO - Retry successful
+WARNING - CPU usage spike: 88%
+INFO - User logout - UserID: 101
+INFO - User login successful - UserID: 102
+ERROR - Payment service unavailable
+WARNING - Disk space low on /var/log: 12% remaining
+INFO - Retry attempt 1/3 for Payment service
+ERROR - Payment service request timed out
+INFO - User login successful - UserID: 103
+WARNING - API rate limit reaching threshold: 85% quota used
+INFO - Background job executed: send_digest_emails
+ERROR - Failed to load user profile: Record not found
+INFO - Cache invalidated for key: user_104
+WARNING - Deprecated API call received from Client v1.2
+INFO - User login successful - UserID: 104
+ERROR - Storage write error: Permission denied
+INFO - File upload successful - size: 4.2MB
+WARNING - Memory usage high: 82%
+ERROR - Third-party webhook delivery failed: HTTP 500
+INFO - System health check passed
+INFO - Application shutting down gracefully
