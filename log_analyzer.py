@@ -1,5 +1,52 @@
 import pandas as pd
 
+# ---------------------------------------------------------
+# Step 1: Create application.log with at least 30 log entries
+# ---------------------------------------------------------
+log_entries = [
+    "INFO - Application started",
+    "INFO - Configuration loaded",
+    "INFO - Initializing database connection pool",
+    "INFO - Database connected",
+    "INFO - Cache initialized",
+    "INFO - User login successful - UserID: 101",
+    "WARNING - High memory usage detected: 78%",
+    "INFO - Task scheduled: cleanup_temp_files",
+    "ERROR - Database connection failed: timeout after 5000ms",
+    "INFO - Retry attempt 1/3",
+    "INFO - Retry successful",
+    "WARNING - CPU usage spike: 88%",
+    "INFO - User logout - UserID: 101",
+    "INFO - User login successful - UserID: 102",
+    "ERROR - Payment service unavailable",
+    "WARNING - Disk space low on /var/log: 12% remaining",
+    "INFO - Retry attempt 1/3 for Payment service",
+    "ERROR - Payment service request timed out",
+    "INFO - User login successful - UserID: 103",
+    "WARNING - API rate limit reaching threshold: 85% quota used",
+    "INFO - Background job executed: send_digest_emails",
+    "ERROR - Failed to load user profile: Record not found",
+    "INFO - Cache invalidated for key: user_104",
+    "WARNING - Deprecated API call received from Client v1.2",
+    "INFO - User login successful - UserID: 104",
+    "ERROR - Storage write error: Permission denied",
+    "INFO - File upload successful - size: 4.2MB",
+    "WARNING - Memory usage high: 82%",
+    "ERROR - Third-party webhook delivery failed: HTTP 500",
+    "INFO - System health check passed",
+    "INFO - Application shutting down gracefully",
+]
+
+# Write entries to application.log
+with open("application.log", "w") as f:
+    for entry in log_entries:
+        f.write(entry + "\n")
+
+print("Created application.log with", len(log_entries), "entries.\n")
+
+# ---------------------------------------------------------
+# Step 2: Read application.log and count levels
+# ---------------------------------------------------------
 total_count = 0
 info_count = 0
 warning_count = 0
@@ -8,42 +55,52 @@ error_count = 0
 errors = []
 warnings = []
 
-with open('application.log', 'r') as file:
-    for line in file:
-        line = line.strip()
+with open("application.log", "r") as f:
+    for line in f:
         total_count += 1
-        if line.startswith('INFO'):
+        line_clean = line.strip()
+
+        if line_clean.startswith("INFO"):
             info_count += 1
-        elif line.startswith('WARNING'):
+        elif line_clean.startswith("WARNING"):
             warning_count += 1
-            warnings.append(line)
-        elif line.startswith('ERROR'):
+            warnings.append(line_clean)
+        elif line_clean.startswith("ERROR"):
             error_count += 1
-            errors.append(line)
+            errors.append(line_clean)
 
-with open('error_log.txt', 'w') as error_file:
-    for error in errors:
-        error_file.write(error + '\n')
-
-with open('warning_log.txt', 'w') as warning_file:
-    for warning in warnings:
-        warning_file.write(warning + '\n')
-
+# Print metrics
 print("=== LOG ANALYSIS METRICS ===")
 print(f"Total log entries:   {total_count}")
 print(f"INFO occurrences:    {info_count}")
 print(f"WARNING occurrences: {warning_count}")
-print(f"ERROR occurrences:   {error_count}")
-print()
-print("Saved filtered entries to 'error_log.txt' and 'warning_log.txt'.")
-print()
+print(f"ERROR occurrences:   {error_count}\n")
 
-with open('application.log', 'r') as file:
-    rows = [line.strip().split(' - ', 1) for line in file]
+# ---------------------------------------------------------
+# Step 3: Write errors.txt and warnings.txt
+# ---------------------------------------------------------
+with open("errors.txt", "w") as f:
+    for err in errors:
+        f.write(err + "\n")
 
-df = pd.DataFrame(rows, columns=["LogLevel", "Message"])
-level_counts = df["LogLevel"].value_counts()
+with open("warnings.txt", "w") as f:
+    for warn in warnings:
+        f.write(warn + "\n")
+
+print("Saved filtered entries to 'errors.txt' and 'warnings.txt'.\n")
+
+# ---------------------------------------------------------
+# Bonus Step: Pandas Frequency Analysis
+# ---------------------------------------------------------
 print("=== PANDAS FREQUENCY ANALYSIS ===")
+
+# Read the log file into a DataFrame splitting by ' - ' separator
+df = pd.read_csv(
+    "application.log", sep=" - ", engine="python", names=["LogLevel", "Message"]
+)
+
+# Level Frequencies
+level_counts = df["LogLevel"].value_counts()
 print("Log Level Frequency:")
 print(level_counts.to_string())
 print()
